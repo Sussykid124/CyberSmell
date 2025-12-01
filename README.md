@@ -1,34 +1,106 @@
-# CyberSmell (Concept)
+# CyberSmell
 
-CyberSmell is an idea for a machine-learning “digital nose” that would use gas sensors
-to classify different smells into categories like **fruity**, **woody**, or **sharp**.
+CyberSmell is an experimental concept for a machine-learning **digital
+nose** --- a system that uses gas sensors to detect and classify smells
+into broad categories such as **fruity**, **earthy**, **woody**,
+**chemical**, or **sharp**.
+The goal: explore how far low-cost hardware and simple ML can go in
+recognizing scents.
 
-## 🎯 Concept
+------------------------------------------------------------------------
 
-The idea is to collect raw readings from gas sensors and train an ML model on those
-patterns to recognize scent categories.
+## ✨ Concept Overview
 
-## 🧠 Potential tech
+-   **Reads gas sensor output** (e.g., MQ-series sensors)
+-   **Processes raw analog/digital signals**
+-   **Trains an ML model** to classify smell types
+-   **Runs locally on a microcontroller or small edge device**
 
-- Python
-- Gas sensors (MQ series or similar)
-- Simple classifier (SVM, KNN, RandomForest, etc.)
-- Microcontroller or edge device
+The project blends hardware sensing with lightweight machine learning,
+making it a great hands-on exploration of physical-world data.
 
-## 🌱 Why I want to build this
+------------------------------------------------------------------------
 
-- I want to explore ML on real sensor data  
-- It’s a fun mix of hardware + software  
-- Smell classification is not common in DIY projects  
+## 🧠 How It Would Work
 
-## 🔍 Current status
+### 🔌 1. Sensor Input
 
-- Early idea stage  
-- Researching sensors and testing approaches  
+One or more gas sensors (MQ-3, MQ-135, MQ-5, etc.) detect volatile
+organic compounds (VOCs) or specific chemical signatures.
+The system collects:
 
-## 📌 Future plans
+-   Resistance readings
+-   Analog voltage levels
+-   Multisensor arrays for pattern recognition
 
-- Collect training data from different controlled scents  
-- Train a simple classifier  
-- Build a prototype  
-- Make a mini dashboard to show predictions  
+### 📊 2. Data Collection
+
+For each target scent category:
+
+-   Expose sensors to the scent in a controlled environment
+-   Record raw sensor values over time
+-   Label readings with the corresponding category
+
+Data quality is crucial --- stable temperature, airflow, and humidity
+help reduce noise.
+
+### 🤖 3. Machine Learning
+
+A lightweight ML model classifies the readings. Possible models:
+
+-   **KNN**
+-   **SVM**
+-   **RandomForest**
+-   **Tiny neural network** (optional for microcontrollers)
+
+The model learns distinctive "patterns" of sensor response for each
+scent type.
+
+### 📟 4. Inference (Digital Nose Mode)
+
+Once trained, the model runs on:
+
+-   Raspberry Pi
+-   ESP32
+-   Microcontroller with MicroPython
+-   Small Linux board
+
+The system reads live sensor data and outputs predictions such as:
+
+> **Detected: Fruity / Citrus-like**
+
+------------------------------------------------------------------------
+
+## 🧩 Potential Tech Stack
+
+-   **Languages:** Python, MicroPython, C/C++
+-   **Hardware:** MQ gas sensors, ESP32, Raspberry Pi
+-   **ML Tools:** scikit-learn, TensorFlow Lite, NumPy, pandas
+-   **Dashboard:** optional lightweight web UI
+
+------------------------------------------------------------------------
+
+## 🎯 Why Build This?
+
+-   Real-world ML using physical sensor data
+-   Combines electronics + data science
+-   Rare and interesting DIY project topic
+-   Fun, challenging, and experimental
+
+------------------------------------------------------------------------
+
+## 🔍 Current Status
+
+-   **Idea Stage:**
+    Researching sensors, gathering info, testing small-scale data
+    capture
+
+------------------------------------------------------------------------
+
+## 🌱 Future Plans
+
+-   Build multi-sensor array
+-   Collect labeled scent data
+-   Train a classifier
+-   Build a working prototype
+-   Add dashboard for predictions
